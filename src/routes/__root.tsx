@@ -82,8 +82,7 @@ function RootComponent() {
 
   useEffect(() => {
     const lenis = new Lenis({
-      duration: 1.8,
-      lerp: 0.05,
+      duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
     });
 
@@ -95,19 +94,6 @@ function RootComponent() {
 
     gsap.ticker.lagSmoothing(0);
 
-    // Global background glow shift
-    gsap.to(".global-glow", {
-      y: "30vh",
-      x: "10vw",
-      duration: 3,
-      scrollTrigger: {
-        trigger: "body",
-        start: "top top",
-        end: "bottom bottom",
-        scrub: 1,
-      },
-    });
-
     return () => {
       lenis.destroy();
       gsap.ticker.remove(lenis.raf);
@@ -116,7 +102,6 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <div className="global-glow fixed -top-[20vh] -left-[10vw] w-[60vw] h-[60vw] bg-sakura/5 rounded-full blur-[120px] pointer-events-none z-0" />
       <Outlet />
     </QueryClientProvider>
   );

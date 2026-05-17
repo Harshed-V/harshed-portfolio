@@ -14,60 +14,45 @@ export function Projects() {
     if (!section || !wrapper) return;
 
     let ctx = gsap.context(() => {
-      const totalProjects = PROJECTS.length;
-      
-      // Main Timeline for Cinematic Storytelling
-      const tl = gsap.timeline({
+      // Horizontal Scroll
+      gsap.to(wrapper, {
+        x: () => -(wrapper.scrollWidth - window.innerWidth),
+        ease: "none",
         scrollTrigger: {
           trigger: section,
           start: "top top",
-          // Extended duration for "breathing room"
-          end: () => `+=${window.innerWidth * totalProjects * 2}`,
+          end: () => `+=${wrapper.scrollWidth}`,
           pin: true,
-          scrub: 1.5,
+          scrub: 1.5, // Heavier scrub for cinematic feel
           invalidateOnRefresh: true,
-          // Snap to focus moments
-          snap: {
-            snapTo: 1 / (totalProjects - 1),
-            duration: { min: 0.5, max: 1.2 },
-            delay: 0.1,
-            ease: "power3.inOut"
-          }
         },
       });
 
+      // Parallax for images and background text
       PROJECTS.forEach((_, i) => {
-        // Move to project
-        if (i > 0) {
-          tl.to(wrapper, {
-            x: () => -(window.innerWidth * i),
-            duration: 1,
-            ease: "power2.inOut",
-          });
-        }
-
-        // Focus Reveal (The "Story Moment")
-        tl.fromTo(
-          `.project-info-${i}`,
-          { opacity: 0, x: 100, filter: "blur(10px)" },
-          { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.8, ease: "power4.out" },
-          "-=0.5"
-        )
-        .fromTo(
+        gsap.fromTo(
           `.bg-typo-${i}`,
-          { x: 150, opacity: 0 },
-          { x: -150, opacity: 0.03, duration: 2, ease: "none" },
-          "<"
-        )
-        .fromTo(
-          `.project-img-${i}`,
-          { scale: 1.3, filter: "grayscale(100%) brightness(0.5)" },
-          { scale: 1, filter: "grayscale(0%) brightness(1)", duration: 1.5, ease: "power2.out" },
-          "<"
+          { x: 100 },
+          {
+            x: -200,
+            scrollTrigger: {
+              trigger: section,
+              start: "top top",
+              end: () => `+=${wrapper.scrollWidth}`,
+              scrub: 2,
+            },
+          }
         );
 
-        // Pause / Breathe moment
-        tl.to({}, { duration: 1 });
+        gsap.to(`.project-img-${i}`, {
+          scale: 1.25,
+          scrollTrigger: {
+            trigger: section,
+            start: "top top",
+            end: () => `+=${wrapper.scrollWidth}`,
+            scrub: true,
+          },
+        });
       });
     }, section);
 
@@ -93,18 +78,19 @@ export function Projects() {
                   <img
                     src={p.image}
                     alt={p.title}
-                    className={`cinematic-img project-img-${i} transition-transform duration-2000`}
+                    className={`cinematic-img project-img-${i} group-hover:scale-110 transition-transform duration-1000`}
                   />
                   <div className="noise-texture" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent opacity-90" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent opacity-80" />
+                  <div className="absolute inset-0 bg-sakura/5 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
                   
-                  {/* Atmospheric Glow Shift */}
-                  <div className="absolute inset-0 bg-sakura/5 opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
+                  {/* Floating Frame Detail */}
+                  <div className="absolute top-8 left-8 right-8 bottom-8 border border-white/10 pointer-events-none group-hover:border-white/20 transition-colors duration-700" />
                 </div>
               </div>
 
               {/* Right Side - Editorial Info */}
-              <div className={`lg:col-span-5 space-y-8 lg:pr-20 project-info-${i}`}>
+              <div className="lg:col-span-5 space-y-8 lg:pr-20">
                 <div className="space-y-6">
                   <div className="flex items-center gap-6">
                     <span className="font-mono-jb text-sakura text-xs tracking-[0.5em] font-bold">
@@ -116,11 +102,11 @@ export function Projects() {
                     </span>
                   </div>
                   
-                  <h3 className="font-headline text-5xl lg:text-8xl font-bold tracking-tighter leading-[0.85] text-balance">
+                  <h3 className="font-headline text-5xl lg:text-8xl font-bold tracking-tighter leading-none">
                     {p.title}
                   </h3>
                   
-                  <p className="text-on-surface-variant/80 text-xl leading-relaxed max-w-lg font-light text-balance">
+                  <p className="text-on-surface-variant/80 text-xl leading-relaxed max-w-lg font-light">
                     {p.desc}
                   </p>
                 </div>
@@ -138,12 +124,12 @@ export function Projects() {
 
                 <div className="flex items-center gap-6 pt-8">
                   <a href={p.link} className="magnetic-button">
-                    <ExternalLink size={14} />
-                    <span>View Story</span>
+                    <ExternalLink size={14} className="group-hover:rotate-12 transition-transform" />
+                    <span>View Project</span>
                   </a>
                   <a 
                     href={p.github} 
-                    className="flex items-center justify-center w-14 h-14 border border-sakura/20 text-sakura hover:bg-sakura hover:text-background transition-all duration-700 rounded-full group"
+                    className="flex items-center justify-center w-14 h-14 border border-sakura/20 text-sakura hover:bg-sakura hover:text-background transition-all duration-500 rounded-full group"
                   >
                     <Github size={22} className="group-hover:scale-110 transition-transform" />
                   </a>

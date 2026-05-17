@@ -17,14 +17,14 @@ export const SKILLS = [
 export const PROJECTS = [
   {
     no: "01.",
-    tag: "Minimal UI",
+    tag: "DISTRACTION-FREE WRITING",
     title: "ZEN NOTES",
     bgText: "ZEN",
-    desc: "A cinematic note-taking interface designed for pure focus. Built with vanilla JavaScript, emphasizing typography and fluid motion.",
-    chips: ["FRONTEND", "UX ARCHITECTURE"],
+    desc: "A minimal, distraction-free writing space designed for clarity and focus. Features native markdown support, instant autosave, and real-time writing insights in a serene digital environment.",
+    chips: ["REACT 19", "TANSTACK START", "TAILWIND 4.0", "TYPESCRIPT"],
     image: "/projects/zen.png",
-    link: "#",
-    github: "#",
+    link: "https://zen-notes-v2.vercel.app/",
+    github: "https://github.com/Harshed-V/Zen-Notes",
   },
   {
     no: "02.",

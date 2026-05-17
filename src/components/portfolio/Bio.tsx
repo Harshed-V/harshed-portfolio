@@ -1,7 +1,4 @@
-import { useParallax } from "@/hooks/useParallax";
-
 export function Bio() {
-  const imgRef = useParallax(0.15);
   return (
     <section id="bio" className="relative px-6 py-32 md:py-48">
       <div className="mx-auto grid max-w-[1400px] grid-cols-1 md:grid-cols-12 gap-12 items-center">

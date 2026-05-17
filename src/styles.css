@@ -107,11 +107,7 @@
     box-shadow: 0 20px 40px oklch(0 0 0 / 0.4);
   }
 
-  .noise-overlay {
-    position: fixed; inset: 0; pointer-events: none; z-index: 100;
-    opacity: 0.04;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-  }
+  .text-balance { text-wrap: balance; }
 
   .fog-layer {
     position: absolute; width: 200%; height: 100%;
@@ -122,38 +118,10 @@
   }
   @keyframes fogMove { from { transform: translateX(-50%); } to { transform: translateX(0%); } }
 
-  @keyframes drift {
-    from { transform: translateY(0) rotate(0deg); opacity: 0; }
-    10%, 90% { opacity: 0.4; }
-    to { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
-  }
-  .sakura-petal {
-    position: fixed; top: 100vh; background: var(--sakura);
-    border-radius: 100% 0 100% 0; filter: blur(1px); opacity: 0;
-    pointer-events: none; z-index: 1;
-  }
-
-  .text-balance { text-wrap: balance; }
-
-  /* Cinematic Storytelling Utilities */
-  .ease-cinematic {
-    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .fog-layer {
-    position: absolute; width: 200%; height: 100%;
-    background: radial-gradient(circle, color-mix(in oklab, var(--sakura) 6%, transparent) 0%, transparent 70%);
-    filter: blur(80px);
-    animation: fogMove 80s linear infinite;
-    pointer-events: none;
-    opacity: 0.6;
-  }
-  
-  @keyframes fogMove { from { transform: translateX(-30%) translateY(-5%); } to { transform: translateX(0%) translateY(5%); } }
-
-  .noise-texture {
-    opacity: 0.08;
-    mix-blend-mode: overlay;
+  .noise-overlay {
+    position: fixed; inset: 0; pointer-events: none; z-index: 100;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   }
 
   /* Cinematic Horizontal Scroll Styles */

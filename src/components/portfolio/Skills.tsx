@@ -1,9 +1,7 @@
 import { SKILLS } from "@/lib/constants";
 import { Icon } from "./Icon";
-import { useParallax } from "@/hooks/useParallax";
 
 export function Skills() {
-  const bgRef = useParallax(-0.1);
   return (
     <section id="skills" className="relative px-6 py-32">
       <div className="mx-auto max-w-[1400px]">
