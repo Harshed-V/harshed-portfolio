@@ -5,7 +5,7 @@ import {
   type ContactPayload,
   extractContactMeta,
   sendContactEmail,
-} from "../src/lib/contact-mail";
+} from "../src/lib/contact-mail.js";
 
 type RequestWithBody = IncomingMessage & {
   body?: unknown;
