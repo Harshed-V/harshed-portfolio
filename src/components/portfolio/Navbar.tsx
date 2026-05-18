@@ -24,7 +24,9 @@ export function Navbar({ scrolled }: { scrolled: boolean }) {
           ))}
         </ul>
         <a
-          href="#"
+          href="/Harshed_Resume.pdf"
+          target="_blank"
+          rel="noreferrer"
           className="font-mono-jb text-[11px] tracking-[0.25em] text-sakura border border-sakura/30 px-4 py-2 hover:bg-sakura hover:text-primary-foreground transition-all"
         >
           RESUME.PDF

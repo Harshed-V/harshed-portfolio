@@ -43,6 +43,26 @@ export default defineConfig([
 ])
 ```
 
+## Contact form
+
+The portfolio contact form now submits to a Vercel serverless function at [`/api/contact`](./api/contact.ts) using Nodemailer and Google SMTP App Password auth.
+
+Set these environment variables in your local `.env` file and in Vercel:
+
+```bash
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=465
+SMTP_SECURE=true
+SMTP_USER=your-email@example.com
+SMTP_PASS=your-google-app-password
+SMTP_FROM_NAME=HARSHED V
+SMTP_FROM_EMAIL=your-email@example.com
+SMTP_TO_EMAIL=harshedv4@gmail.com
+CONTACT_SOURCE_LABEL=HARSHED V Portfolio
+```
+
+The client now posts asynchronously with `fetch()` and never opens an external mail client.
+
 You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
 
 ```js

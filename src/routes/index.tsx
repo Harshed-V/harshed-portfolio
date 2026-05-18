@@ -34,12 +34,12 @@ function Index() {
   }, []);
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-background text-foreground">
+    <div className="relative isolate min-h-screen overflow-hidden bg-background text-foreground">
       <div className="noise-overlay" />
       <Petals />
       <Navbar scrolled={scrolled} />
       
-      <main>
+      <main className="relative z-10">
         <Hero />
         <Bio />
         <Skills />
@@ -48,8 +48,9 @@ function Index() {
         <Contact />
       </main>
 
-      <Footer />
+      <div className="relative z-10">
+        <Footer />
+      </div>
     </div>
   );
 }
-

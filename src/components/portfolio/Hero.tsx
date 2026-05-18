@@ -1,14 +1,15 @@
 export function Hero() {
+  const currentYear = new Date().getFullYear();
+
   return (
     <section id="top" className="relative flex min-h-screen items-center justify-center px-6 pt-32">
-      <div className="absolute inset-0 japanese-grid opacity-60" />
       <div className="fog-layer" />
       <div className="absolute inset-y-0 left-6 hidden md:flex flex-col justify-between py-32">
         <span className="vertical-text font-japanese text-xs tracking-[0.5em] text-sakura/70">
           建築 · ARCHITECTURE
         </span>
         <span className="font-mono-jb text-[10px] tracking-[0.4em] text-on-surface-variant">
-          EST · 2024
+          EST · {currentYear}
         </span>
       </div>
       <div className="absolute inset-y-0 right-6 hidden md:flex flex-col items-end justify-between py-32">
