@@ -1,53 +1,47 @@
-# React + TypeScript + Vite
+# Harshed V Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern portfolio website built with React, TypeScript, Vite, and Tailwind CSS. This project showcases a cinematic single-page portfolio experience with smooth scrolling, animated hero content, responsive layout, and a working contact form.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React 19 + TypeScript frontend
+- Vite development experience with fast refresh
+- Tailwind CSS styling and custom animations
+- TanStack Router + React Start for routing and page rendering
+- Responsive portfolio sections: Work, Skills, Bio, Contact
+- Contact form backed by `api/contact.ts` using Nodemailer
+- Auto-updating year in the hero section
 
-## React Compiler
+## Getting Started
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev
 ```
 
-## Contact form
+Open the local dev server URL shown in the terminal.
 
-The portfolio contact form now submits to a Vercel serverless function at [`/api/contact`](./api/contact.ts) using Nodemailer and Google SMTP App Password auth.
+## Build & Preview
 
-Set these environment variables in your local `.env` file and in Vercel:
+```bash
+npm run build
+npm run preview
+```
+
+## Project Scripts
+
+- `npm run dev` — start local development server
+- `npm run build` — create production build
+- `npm run build:dev` — build using development mode
+- `npm run preview` — preview the production build locally
+- `npm run lint` — run ESLint across the codebase
+- `npm run format` — format files with Prettier
+
+## Contact Form Setup
+
+The contact endpoint is implemented in `api/contact.ts` and requires SMTP credentials.
+
+Create a `.env` file in the project root with the following values:
 
 ```bash
 SMTP_HOST=smtp.gmail.com
@@ -55,39 +49,32 @@ SMTP_PORT=465
 SMTP_SECURE=true
 SMTP_USER=your-email@example.com
 SMTP_PASS=your-google-app-password
-SMTP_FROM_NAME=HARSHED V
+SMTP_FROM_NAME="HARSHED V"
 SMTP_FROM_EMAIL=your-email@example.com
 SMTP_TO_EMAIL=harshedv4@gmail.com
-CONTACT_SOURCE_LABEL=HARSHED V Portfolio
+CONTACT_SOURCE_LABEL="HARSHED V Portfolio"
 ```
 
-The client now posts asynchronously with `fetch()` and never opens an external mail client.
+> If deploying to platforms like Vercel, add these same environment variables to your deployment settings.
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Project Structure
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- `src/` — React application source code
+- `src/components/portfolio/` — portfolio page sections and UI components
+- `src/components/ui/` — reusable UI primitives
+- `src/routes/` — route definitions and route root
+- `api/contact.ts` — backend contact form API route
+- `index.html` — application entry HTML
+- `vite.config.ts` — Vite configuration
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## Notes
+
+- The hero section now renders the current year automatically using `new Date().getFullYear()`.
+- The contact form posts via `fetch()` and does not open an external mail client.
+
+## License
+
+Designed and developed by Harshed V.
+
+This repository is intended for personal inspiration and portfolio reference only.
+Commercial redistribution or resale of the source code is not permitted.
