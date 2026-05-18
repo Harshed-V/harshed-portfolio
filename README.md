@@ -2,6 +2,10 @@
 
 A modern portfolio website built with React, TypeScript, Vite, and Tailwind CSS. This project showcases a cinematic single-page portfolio experience with smooth scrolling, animated hero content, responsive layout, and a working contact form.
 
+## Live Demo
+
+[![Live Website](https://img.shields.io/badge/Visit-Portfolio-000?style=for-the-badge&logo=vercel)](https://harshed-portfolio.vercel.app/)
+
 ## Features
 
 - React 19 + TypeScript frontend
