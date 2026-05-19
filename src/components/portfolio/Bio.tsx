@@ -12,7 +12,7 @@ export function Bio() {
             <h2 className="font-headline text-6xl md:text-7xl font-bold tracking-tight">BIO</h2>
           </div>
           <p className="text-on-surface-variant leading-relaxed text-lg">
-            Based in India, I bridge the gap between high-performance systems and aesthetic user interfaces. My approach is rooted in the discipline of Java/DSA and the fluidity of modern web technologies.
+            I am Harshed V, a software developer based in India. I bridge the gap between high-performance systems and aesthetic user interfaces. My approach is rooted in the discipline of Java/DSA and the fluidity of modern web technologies.
           </p>
           <p className="text-on-surface-variant leading-relaxed">
             As a Computer Science graduate, I dedicate my time to building scalable digital ecosystems that prioritize both logic and visual storytelling.

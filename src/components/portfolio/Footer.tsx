@@ -29,6 +29,7 @@ export function Footer() {
               href="https://github.com/Harshed-V"
               target="_blank"
               rel="noreferrer"
+              aria-label="Harshed V's GitHub Profile"
               className="font-mono-jb text-[9px] tracking-[0.36em] text-on-surface-variant/80 hover:text-sakura transition-colors"
             >
               GITHUB
@@ -37,6 +38,7 @@ export function Footer() {
               href="https://www.linkedin.com/in/harshed-v4/"
               target="_blank"
               rel="noreferrer"
+              aria-label="Harshed V's LinkedIn Profile"
               className="font-mono-jb text-[9px] tracking-[0.36em] text-on-surface-variant/80 hover:text-sakura transition-colors"
             >
               LINKEDIN

@@ -8,7 +8,7 @@ export function Navbar({ scrolled }: { scrolled: boolean }) {
       }`}
     >
       <nav className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-5 md:px-12">
-        <a href="#top" className="font-headline text-sm font-semibold tracking-[0.4em]">
+        <a href="#top" className="font-headline text-sm font-semibold tracking-[0.4em]" aria-label="Harshed V - Home">
           HARSHED <span className="text-sakura">V</span>
         </a>
         <ul className="hidden items-center gap-10 md:flex">

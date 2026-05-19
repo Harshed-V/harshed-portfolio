@@ -80,7 +80,7 @@ export function Projects() {
                 <div className="cinematic-img-container aspect-[16/9] lg:aspect-[16/10] group rounded-2xl border border-white/10 group-hover/panel:border-sakura/30 transition-all duration-700 overflow-hidden shadow-[0_30px_100px_rgba(0,0,0,0.9)]">
                   <img
                     src={p.image}
-                    alt={p.title}
+                    alt={`${p.title} - Project by Harshed V`}
                     className={`cinematic-img project-img-${i} group-hover:scale-105 transition-transform duration-1000 ease-out`}
                   />
                   <div className="noise-texture opacity-[0.03]" />
@@ -129,7 +129,7 @@ export function Projects() {
                   </div>
 
                   <div className="flex items-center gap-4 pt-2 lg:pt-4">
-                    <a href={p.link} target="_blank" rel="noreferrer" className="magnetic-button min-w-[13rem]">
+                    <a href={p.link} target="_blank" rel="noreferrer" className="magnetic-button min-w-[13rem]" aria-label={`View ${p.title} Project by Harshed V`}>
                       <ExternalLink size={14} className="group-hover:rotate-12 transition-transform" />
                       <span>View Project</span>
                     </a>
@@ -137,6 +137,7 @@ export function Projects() {
                       href={p.github}
                       target="_blank"
                       rel="noreferrer"
+                      aria-label={`View ${p.title} GitHub Repository by Harshed V`}
                       className="flex items-center justify-center w-12 h-12 lg:w-14 lg:h-14 border border-sakura/20 text-sakura hover:bg-sakura hover:text-background transition-all duration-500 rounded-full group"
                     >
                       <Github size={20} className="group-hover:scale-110 transition-transform" />
